@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunidade Pioli 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#1B2F6E;--amarelo:#F5B800;--branco:#FFFFFF;--cinza:#1A1A1A}
+html,body{min-height:100vh;background:var(--azul);font-family:'Barlow',sans-serif;color:var(--branco);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(245,184,0,.13) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(245,184,0,.07) 0%,transparent 50%);pointer-events:none;z-index:0}
+.wrapper{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px}
+.header{text-align:center;margin-bottom:24px;animation:fadeDown .6s ease both}
+.logo-label{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--amarelo);opacity:.8;margin-bottom:6px}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(58px,15vw,84px);font-weight:900;line-height:.88;text-transform:uppercase;color:var(--branco);letter-spacing:-1px}
+.logo-name span{color:var(--amarelo)}
+.logo-year{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:600;letter-spacing:7px;color:rgba(255,255,255,.38);margin-top:6px}
+.divider{width:44px;height:3px;background:var(--amarelo);margin:16px auto 22px;border-radius:2px;animation:fadeIn .8s .2s ease both}
+.hero-text{text-align:center;margin-bottom:26px;animation:fadeUp .6s .15s ease both}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,7vw,40px);font-weight:800;text-transform:uppercase;line-height:1.05;margin-bottom:10px}
+.hero-title em{font-style:normal;color:var(--amarelo)}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.6);line-height:1.65;max-width:310px;margin:0 auto}
+.card{width:100%;max-width:400px;background:rgba(255,255,255,.05);border:1px solid rgba(245,184,0,.18);border-radius:20px;padding:30px 26px;backdrop-filter:blur(12px);animation:fadeUp .6s .28s ease both}
+.wpp-badge{display:flex;align-items:center;gap:9px;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.28);border-radius:50px;padding:7px 14px;margin-bottom:22px;width:fit-content}
+.wpp-badge svg{width:18px;height:18px;flex-shrink:0}
+.wpp-badge span{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#25D366}
+.form-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);display:block;margin-bottom:8px}
+.input-group{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.13);border-radius:12px;overflow:hidden;transition:border-color .2s;margin-bottom:8px}
+.input-group:focus-within{border-color:var(--amarelo)}
+.input-prefix{padding:0 13px;font-size:20px;line-height:1;flex-shrink:0}
+.input-group input{flex:1;background:transparent;border:none;outline:none;color:var(--branco);font-family:'Barlow',sans-serif;font-size:16px;padding:15px 13px 15px 0}
+.input-group input::placeholder{color:rgba(255,255,255,.28)}
+.error-msg{font-size:12px;color:#ff6b6b;margin-bottom:14px;display:none;padding-left:2px}
+.lgpd{display:flex;align-items:flex-start;gap:10px;margin-bottom:22px;cursor:pointer}
+.lgpd input[type=checkbox]{width:17px;height:17px;flex-shrink:0;margin-top:2px;accent-color:var(--amarelo);cursor:pointer}
+.lgpd-text{font-size:12px;color:rgba(255,255,255,.42);line-height:1.55}
+.lgpd-text a{color:var(--amarelo);text-decoration:none}
+.btn{width:100%;background:var(--amarelo);color:var(--cinza);border:none;border-radius:12px;padding:17px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,184,0,.32)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.spinner{width:18px;height:18px;border:2px solid rgba(26,26,26,.3);border-top-color:var(--cinza);border-radius:50%;animation:spin .7s linear infinite;display:none}
+.success-screen{display:none;text-align:center;animation:fadeUp .5s ease both}
+.success-icon{font-size:52px;margin-bottom:14px}
+.success-title{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;text-transform:uppercase;color:var(--amarelo);margin-bottom:8px}
+.success-sub{font-size:14px;color:rgba(255,255,255,.62);line-height:1.6;margin-bottom:24px}
+.btn-wpp{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;border-radius:12px;padding:15px 26px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:1px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn-wpp:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.38)}
+.countdown{margin-top:14px;font-size:12px;color:rgba(255,255,255,.32)}
+.social-proof{text-align:center;margin-top:18px;font-size:13px;color:rgba(255,255,255,.32);animation:fadeIn 1s .5s ease both}
+.social-proof strong{color:rgba(255,255,255,.58)}
+.footer{margin-top:36px;text-align:center;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.18);text-transform:uppercase;animation:fadeIn 1s .7s ease both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-label">Deputado Estadual · MG</div>
+    <div class="logo-name"><span>Pioli</span></div>
+    <div class="logo-year">2 0 2 6</div>
+  </div>
+  <div class="divider"></div>
+  <div class="hero-text">
+    <div class="hero-title">Entre na nossa<br><em>comunidade</em></div>
+    <p class="hero-sub">Receba conteúdo exclusivo e novidades direto no WhatsApp — sem spam, saia quando quiser.</p>
+  </div>
+  <div class="card">
+    <!-- FORM -->
+    <div id="form-state">
+      <div class="wpp-badge">
+        <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.554 4.103 1.523 5.829L.057 23.215a.75.75 0 00.928.928l5.386-1.466A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.694 9.694 0 01-4.95-1.355l-.355-.211-3.685 1.003 1.003-3.685-.211-.355A9.694 9.694 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        <span>Canal Oficial · Pioli 2026</span>
+      </div>
+      <label class="form-label" for="whatsapp">Seu WhatsApp com DDD</label>
+      <div class="input-group">
+        <span class="input-prefix">🇧🇷</span>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(35) 99999-9999" inputmode="numeric" maxlength="15" autocomplete="tel">
+      </div>
+      <div class="error-msg" id="error-wpp">Insira um WhatsApp válido com DDD.</div>
+      <label class="lgpd">
+        <input type="checkbox" id="lgpd" name="lgpd">
+        <span class="lgpd-text">Concordo em receber mensagens do canal Pioli 2026. Sem spam. Posso sair quando quiser. <a href="#" onclick="return false">Política de Privacidade</a></span>
+      </label>
+      <div class="error-msg" id="error-lgpd">Aceite a política de privacidade para continuar.</div>
+      <button class="btn" id="btn-enviar" onclick="handleSubmit()">
+        <span id="btn-text">Entrar na Comunidade</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </div>
+    <!-- SUCCESS -->
+    <div class="success-screen" id="success-state">
+      <div class="success-icon">🏍️</div>
+      <div class="success-title">Você está dentro!</div>
+      <p class="success-sub">Clica no botão abaixo e entra no canal oficial do Pioli 2026 no WhatsApp.</p>
+      <a href="https://whatsapp.com/channel/0029Vb7QRacEAKWCzsIEOw40" target="_blank" class="btn-wpp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+        Abrir Canal Pioli 2026
+      </a>
+      <p class="countdown">Redirecionando em <strong id="count-num">5</strong>s...</p>
+    </div>
+  </div>
+  <p class="social-proof">Sem spam. <strong>Só conteúdo que vale.</strong> Saia quando quiser.</p>
+  <div class="footer">Pioli 2026 · Deputado Estadual · Minas Gerais</div>
+</div>
+<script>
+// ══════════════════════════════════════════
+// CONFIGURAÇÃO — leia antes de subir no Vercel
+// 1. Acesse: https://formspree.io/new
+// 2. Login com: falapioli@gmail.com
+// 3. Crie um novo formulário
+// 4. Copie o ID (ex: xpznkwqr)
+// 5. Cole abaixo substituindo xredlrbq
+const FORMSPREE_ID = 'xredlrbq';
+const CANAL_WPP = 'https://whatsapp.com/channel/0029Vb7QRacEAKWCzsIEOw40';
+// ══════════════════════════════════════════
+
+document.getElementById('whatsapp').addEventListener('input', function(e) {
+  let v = e.target.value.replace(/\D/g,'');
+  if(v.length > 11) v = v.slice(0,11);
+  if(v.length > 6)      v = '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+  else if(v.length > 2) v = '('+v.slice(0,2)+') '+v.slice(2);
+  else if(v.length > 0) v = '('+v;
+  e.target.value = v;
+});
+
+async function handleSubmit() {
+  document.getElementById('error-wpp').style.display = 'none';
+  document.getElementById('error-lgpd').style.display = 'none';
+  const wpp  = document.getElementById('whatsapp').value.replace(/\D/g,'');
+  const lgpd = document.getElementById('lgpd').checked;
+  let ok = true;
+  if(wpp.length < 10){ document.getElementById('error-wpp').style.display='block'; ok=false; }
+  if(!lgpd){ document.getElementById('error-lgpd').style.display='block'; ok=false; }
+  if(!ok) return;
+
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true;
+  document.getElementById('btn-text').textContent = 'Enviando...';
+  document.getElementById('spinner').style.display = 'block';
+
+  try {
+    if(FORMSPREE_ID !== 'xredlrbq') {
+      await fetch('https://formspree.io/f/'+FORMSPREE_ID, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({
+          whatsapp: wpp,
+          origem: 'Pioli2026 /comunidade',
+          data: new Date().toLocaleString('pt-BR')
+        })
+      });
+    }
+  } catch(e){ console.warn('Formspree:', e); }
+
+  document.getElementById('form-state').style.display = 'none';
+  document.getElementById('success-state').style.display = 'block';
+
+  let count = 5;
+  const el = document.getElementById('count-num');
+  const t = setInterval(()=>{
+    count--;
+    if(el) el.textContent = count;
+    if(count <= 0){ clearInterval(t); window.location.href = CANAL_WPP; }
+  }, 1000);
+}
+</script>
+</body>
+</html>
